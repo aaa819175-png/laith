@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>رأس السنة 2027 — جَنان</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#2b1130 0%,#120914 65%);color:#fff;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px;overflow-x:hidden}
+    .sparkles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .sp{position:absolute;top:-24px;color:rgba(255,90,115,.48);animation:fall linear infinite;user-select:none}
+    @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+    .card{position:relative;z-index:1;width:100%;max-width:520px;background:rgba(31,16,36,.95);border:1px solid #4c2659;border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+    .badge{display:inline-block;background:rgba(255,59,92,.18);border:1px solid rgba(255,59,92,.5);color:#ffb3c1;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:12px}
+    h1,h2{margin:0 0 10px;font-size:22px;line-height:1.35}
+    p{margin:0 0 14px;color:#ead9f0;line-height:1.75}
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}
+    .cd-box{background:#2a1532;border:1px solid #4a2657;border-radius:14px;padding:10px 6px;text-align:center}
+    .cd-num{font-size:20px;font-weight:800;color:#ff4d6d}
+    .cd-lbl{font-size:11px;color:#d6bfd9;margin-top:2px}
+    .prog{height:7px;background:#2f1838;border-radius:999px;overflow:hidden;margin-bottom:14px}
+    .prog > span{display:block;height:100%;background:linear-gradient(90deg,#ff2a55,#ff758f);transition:width .35s ease}
+    .opts{display:grid;gap:9px;margin-bottom:12px}
+    button{width:100%;padding:13px 15px;border-radius:13px;border:0;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s ease,opacity .2s ease}
+    button:hover{transform:translateY(-1px)}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    button.sec{background:#341b3d}
+    .fb{padding:12px 14px;border-radius:13px;margin:10px 0 14px;font-weight:700;display:none;line-height:1.5}
+    .ok{background:#153b2b;color:#8ef5c2;border:1px solid #2b7a57}
+    .bad{background:#471824;color:#ff9ab2;border:1px solid #96324b}
+    .photo{width:100%;max-height:390px;object-fit:cover;border-radius:18px;margin:10px 0;display:block;border:1px solid rgba(255,77,109,.5);box-shadow:0 14px 36px rgba(225,29,72,.28)}
+    .ghazal{background:rgba(225,29,72,.12);border:1px solid rgba(255,117,143,.35);border-radius:16px;padding:18px;margin:12px 0 16px;text-align:center;color:#ffe6ec;font-size:15.5px;line-height:2.1}
+
+    /* لعبة صيد القلوب */
+    .arena{position:relative;height:290px;background:rgba(18,9,20,.65);border:1px dashed rgba(255,117,143,.45);border-radius:18px;overflow:hidden;margin:12px 0}
+    .heart-item{position:absolute;font-size:30px;cursor:pointer;user-select:none;animation:popIn .2s ease}
+    @keyframes popIn{from{transform:scale(.4)}to{transform:scale(1)}}
+
+    /* باقة الورد التفاعلية */
+    .bouquet-letter{background:#26122d;border:1px solid #592b69;border-radius:18px;padding:18px;line-height:2;color:#ffe8ef;margin:12px 0}
+    .bouquet-stage{display:none;position:relative;background:radial-gradient(circle at center,rgba(225,29,72,.24),rgba(26,13,32,.94));border:1px solid rgba(255,107,129,.45);border-radius:20px;padding:18px 12px;margin:14px 0;text-align:center;overflow:hidden}
+    .bouquet-stage.active{display:block;animation:bouquetBloom .65s cubic-bezier(.22,1,.36,1)}
+    @keyframes bouquetBloom{from{opacity:0;transform:scale(.86) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .bouquet-svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto 10px;filter:drop-shadow(0 14px 28px rgba(190,18,60,.45))}
+    .rose-head{animation:rosePulse 2.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    .rose-head:nth-child(2n){animation-delay:.35s}
+    .rose-head:nth-child(3n){animation-delay:.7s}
+    @keyframes rosePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+    .roses-months{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:right}
+    .m-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.5;min-height:58px}
+    .m-card.open{border-color:#ff4d6d;background:rgba(225,29,72,.18)}
+
+    /* القلب الأحمر الكبير النابض فقط (بدون دوران) */
+    .heart-stage{position:relative;display:flex;align-items:center;justify-content:center;margin:16px 0 20px;padding:14px 0;min-height:420px}
+    .heart-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(239,35,60,.58) 0%,rgba(239,35,60,0) 72%);animation:redGlow 1.5s ease-in-out infinite;pointer-events:none}
+    .heart-beat{position:relative;z-index:1;width:430px;max-width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;animation:redBeat 1.25s cubic-bezier(.22,1,.36,1) infinite}
+    .heart-svg{width:100%;height:100%;filter:drop-shadow(0 16px 38px rgba(217,4,41,.72))}
+    .love-word{fill:#fff5f7;font-weight:800;animation:softPulse 2.2s ease-in-out infinite}
+    @keyframes redBeat{0%{transform:scale(1)}14%{transform:scale(1.08)}28%{transform:scale(.98)}42%{transform:scale(1.05)}70%{transform:scale(1)}100%{transform:scale(1)}}
+    @keyframes redGlow{0%,100%{transform:scale(.92);opacity:.65}50%{transform:scale(1.16);opacity:1}}
+    @keyframes softPulse{0%,100%{opacity:.78}50%{opacity:1}}
+
+    .letter{background:#26122d;border:1px solid #4d265b;border-radius:18px;padding:20px;max-height:460px;overflow-y:auto;font-size:15.5px;line-height:2.12;color:#f6e8fb;margin-bottom:14px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .row button{flex:1;min-width:140px}
+    .hint{font-size:13px;color:#ffd0da;background:#2c1434;border:1px dashed #9b2242;padding:10px;border-radius:12px;margin:8px 0 12px}
+    .toast{margin-top:10px;font-size:13px;color:#8ef5c2;text-align:center;min-height:18px}
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles"></div>
+  <div class="card" id="app"></div>
+
+  <script>
+    const PHOTO_URL = "https://i.postimg.cc/8PT7p589/lana-jpg.jpg";
+    const FALLBACK_PHOTOS = ["jinan.jpg", "lana-jpg.jpg", "lana.jpg", "lana.png"];
+
+    const HEART_WORDS = [
+      "بحبك", "يا عمري", "حبيبتي", "روحي", "نبضي", "عيوني",
+      "عشقي", "غرامي", "جنّتي", "هوائي", "أغلى ما أملك", "إلى الأبد",
+      "أميرتي", "سكني", "دنيتي", "أحلى صدفة", "نور عيني", "يا قلبي"
+    ];
+
+    const Q = [
+      { q:"متى أول تاريخ اعترفنا لبعض بحب بعض يا جَنان؟", opts:["11/9/2026","1/9/2026","22/5/2026","11/11/2026"], ans:0,
+        ok:"صح ✅ يا جَنان! ذاكرتك شغالة وبتجنني، كملي بنفس القوة.",
+        bad:"غلط ❌ وين راحت الذاكرة يا جَنان؟ التاريخ كان 11/9/2026، ركزي شوي!" },
+      { q:"إحنا محتارين نسافر وين مع بالي وإسطنبول؟", opts:["تايلاند","المالديف","اليابان","ماليزيا"], ans:0,
+        ok:"صح ✅ تايلاند بالصدارة! رحلة العمر إلك يا جَنان.",
+        bad:"غلط ❌ لا يا جَنان، الجواب تايلاند! شدي حيلك بالسؤال الجاي." },
+      { q:"كم ولد حابين نجيب إن شاء الله؟", opts:["2","1","4","5"], ans:0,
+        ok:"صح ✅ اثنين يا جَنان، رقم مرتب وعلى قدنا.",
+        bad:"غلط ❌ شو هالمبالغة يا جَنان؟ الجواب 2، اصحي!" },
+      { q:"شو أسماء أولادنا؟", opts:["آدم وجِنان","آدم ولنا","عمر وجِنان","آدم ونور"], ans:0,
+        ok:"صح ✅ آدم وجِنان! أحلى اسمين بالدنيا يا جَنان.",
+        bad:"غلط ❌ ركزي بالكسرة والفتحة يا جَنان، الجواب آدم وجِنان!" },
+      { q:"سؤال زنخ: شو أكثر أكلة أنا بحبها؟ (بدي أشوفك عارفة)", opts:["مقلوبة","منسف","شاورما","بيتزا"], ans:0,
+        ok:"صح ✅ مقلوبة! أثبتي إنك فاهمتني يا جَنان.",
+        bad:"غلط ❌ حكيتلك زنخ ورسبتي فيه يا جَنان! الجواب مقلوبة." },
+
+      { q:"مين أكثر واحد بيحب الثاني؟", opts:["جَنان","ليث","الاتنين قد بعض"], ans:2,
+        ok:"صح ✅ قد بعض، بس بالقلب أنا سبّاق.",
+        bad:"لا لا يا جَنان، لا تزاودي عليّ، إحنا قد بعض وأنا سبّاق." },
+      { q:"مين أكثر واحد بيغار؟", opts:["جَنان","ليث","الاتنين نفس الشي"], ans:1,
+        ok:"صح ✅ أنا بغار أكثر، واللي يحكي غير هيك غلطان.",
+        bad:"غلط ❌ أنا بغار أكثر يا جَنان، لا تحاولي تقلبي الطاولة." },
+      { q:"مين أكثر واحد بيشتاق للثاني؟", opts:["جَنان","ليث","الاتنين نفس الشي"], ans:1,
+        ok:"صح ✅ أكيد أنا بشتاق لك أكثر.",
+        bad:"لا يا جَنان، شوقي إلك سابق كل شي، اصحي." },
+      { q:"مين أكثر واحد عنيد؟", opts:["جَنان","ليث","الاتنين عنيدين"], ans:0,
+        ok:"صح ✅ حكم محكمة، العناد مسجل باسمك من زمان.",
+        bad:"غلط ❌ العناد مسجل باسمك يا جَنان، ما في مفر." },
+      { q:"مين أكثر واحد بيرضى أسرع؟", opts:["جَنان","ليث","الاتنين نفس الشي"], ans:1,
+        ok:"صح ✅ أنا برضى أسرع، بس بضل أراضيكي عادي.",
+        bad:"لا يا جَنان، أنا برضى أسرع، بس كرامتك بتضل بمحلها." }
+    ];
+
+    const MONTH_ROSES = [
+      "يناير: بداية هادية ونية صادقة.",
+      "فبراير: دفء القلب رغم برد الشتاء.",
+      "مارس: خطوة تقرّبك من حلمك.",
+      "أبريل: راحة بال بعد كل تعب.",
+      "مايو: ضحكة تفتح أبواب الخير.",
+      "يونيو: ثبات في وجه أي اختبار.",
+      "يوليو: أمل يكبر مع كل يوم.",
+      "أغسطس: فخر بإنجازاتك.",
+      "سبتمبر: طمأنينة لا تهزّها المسافات.",
+      "أكتوبر: وعد بالبقاء مهما تغيّر الزمن.",
+      "نوفمبر: شكر على كل تفصيل صغير.",
+      "ديسمبر: اقتراب اليوم الذي نكون فيه معاً."
+    ];
+
+    let i = 0, score = 0, fbIdx = 0, cdTimer = null, customPhoto = "";
+    let gameTimer = null, spawnTimer = null, gameScore = 0, gameTime = 30;
+    let rosesOpened = 0;
+    const app = document.getElementById("app");
+
+    const spWrap = document.getElementById("sparkles");
+    for(let k=0;k<18;k++){
+      const s = document.createElement("div");
+      s.className = "sp";
+      s.textContent = k % 2 === 0 ? "♥" : "✦";
+      s.style.left = Math.random()*100 + "%";
+      s.style.fontSize = (12 + Math.random()*14) + "px";
+      s.style.animationDuration = (7 + Math.random()*8) + "s";
+      s.style.animationDelay = (-Math.random()*10) + "s";
+      spWrap.appendChild(s);
+    }
+
+    function renderIntro(){
+      app.innerHTML = `
+        <div class="badge">✨ مفاجأة رأس السنة 2027</div>
+        <h1>أهلاً بأحلى جَنان في الدنيا ♥</h1>
+        <p>
+          هاي الصفحة معمولة خصيصاً إلك بمناسبة دخول <strong>2027</strong>. قبل ما نوصل للرسالة والمفاجأة، في قدامك اختبار من 10 أسئلة نشوف فيه قد إش حافظتني.
+        </p>
+        <div class="countdown">
+          <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">أيام</div></div>
+          <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">ساعات</div></div>
+          <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">دقائق</div></div>
+          <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">ثواني</div></div>
+        </div>
+        <button onclick="startQuiz()">ابدئي الأسئلة هسا</button>
+      `;
+      updateCountdown();
+      clearInterval(cdTimer);
+      cdTimer = setInterval(updateCountdown, 1000);
+    }
+
+    function updateCountdown(){
+      const target = new Date("2027-01-01T00:00:00").getTime();
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = String(v).padStart(2,"0"); };
+      set("d", d); set("h", h); set("m", m); set("s", s);
+    }
+
+    window.startQuiz = () => {
+      clearInterval(cdTimer);
+      i = 0; score = 0;
+      renderQ();
+    };
+
+    function renderQ(){
+      const item = Q[i];
+      const pct = ((i) / Q.length) * 100;
+      app.innerHTML = `
+        <div class="prog"><span style="width:${pct}%"></span></div>
+        <p style="opacity:.85">سؤال ${i+1} من ${Q.length} — النتيجة: ${score}</p>
+        <h2>${item.q}</h2>
+        <div class="opts">${item.opts.map((o,idx)=>`<button class="sec" onclick="pick(${idx})">${o}</button>`).join("")}</div>
+        <div id="fb" class="fb"></div>
+        <button id="nextBtn" style="display:none" onclick="nextQ()">${i === Q.length - 1 ? "كملي للعبة" : "التالي"}</button>
+      `;
+    }
+
+    window.pick = (idx) => {
+      const item = Q[i], fb = document.getElementById("fb");
+      const ok = idx === item.ans;
+      if(ok) score++;
+      fb.className = "fb " + (ok ? "ok" : "bad");
+      fb.textContent = ok ? item.ok : item.bad;
+      fb.style.display = "block";
+      document.getElementById("nextBtn").style.display = "block";
+    };
+
+    window.nextQ = () => {
+      i++;
+      if(i < Q.length) renderQ();
+      else renderGame();
+    };
+
+    function renderGame(){
+      clearInterval(gameTimer);
+      clearInterval(spawnTimer);
+      gameScore = 0; gameTime = 30;
+      app.innerHTML = `
+        <div class="badge">🎮 لعبة 2027</div>
+        <h2>اصطادي 15 قلب يا جَنان ♥</h2>
+        <p>القلوب: <strong id="gScore">0</strong> / 15 — الوقت: <strong id="gTime">30</strong>ث</p>
+        <div class="arena" id="arena"></div>
+        <div class="row">
+          <button onclick="startHeartGame()">ابدئي اللعبة</button>
+          <button class="sec" onclick="renderBouquet()">تخطي إلى باقة الورد</button>
+        </div>
+      `;
+    }
+
+    window.startHeartGame = () => {
+      clearInterval(gameTimer);
+      clearInterval(spawnTimer);
+      gameScore = 0; gameTime = 30;
+      const arena = document.getElementById("arena");
+      const scoreEl = document.getElementById("gScore");
+      const timeEl = document.getElementById("gTime");
+      arena.innerHTML = "";
+      scoreEl.textContent = "0";
+      timeEl.textContent = "30";
+
+      spawnTimer = setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart-item";
+        h.textContent = "❤️";
+        h.style.left = Math.random() * Math.max(10, arena.clientWidth - 40) + "px";
+        h.style.top = Math.random() * Math.max(10, arena.clientHeight - 40) + "px";
+        h.onclick = () => {
+          gameScore++;
+          scoreEl.textContent = String(gameScore);
+          h.remove();
+          if(gameScore >= 15){
+            clearInterval(gameTimer);
+            clearInterval(spawnTimer);
+            renderBouquet();
+          }
+        };
+        arena.appendChild(h);
+        setTimeout(() => h.remove(), 1400);
+      }, 520);
+
+      gameTimer = setInterval(() => {
+        gameTime--;
+        timeEl.textContent = String(gameTime);
+        if(gameTime <= 0){
+          clearInterval(gameTimer);
+          clearInterval(spawnTimer);
+          renderBouquet();
+        }
+      }, 1000);
+    };
+
+    function buildRoseBouquetSvg(){
+      const roses = [
+        { cx: 220, cy: 88,  r: 38, txt: "بحبك" },
+        { cx: 158, cy: 112, r: 34, txt: "بحبك" },
+        { cx: 282, cy: 112, r: 34, txt: "بحبك" },
+        { cx: 114, cy: 154, r: 31, txt: "بحبك" },
+        { cx: 326, cy: 154, r: 31, txt: "بحبك" },
+        { cx: 185, cy: 156, r: 33, txt: "بحبك" },
+        { cx: 255, cy: 156, r: 33, txt: "بحبك" },
+        { cx: 220, cy: 196, r: 32, txt: "بحبك" }
+      ];
+
+      const stems = roses.map(item =>
+        `<line x1="${item.cx}" y1="${item.cy + item.r - 4}" x2="220" y2="335" stroke="#2d6a4f" stroke-width="6" stroke-linecap="round"/>`
+      ).join("");
+
+      const heads = roses.map(item => `
+        <g class="rose-head">
+          <circle cx="${item.cx}" cy="${item.cy}" r="${item.r}" fill="url(#roseRed)" stroke="#ffd6dc" stroke-width="2.5"/>
+          <circle cx="${item.cx}" cy="${item.cy}" r="${(item.r * 0.72).toFixed(1)}" fill="none" stroke="#ff8fa3" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="${item.cx}" y="${item.cy + 5}" text-anchor="middle" fill="#fff5f7" font-size="13" font-weight="800">${item.txt}</text>
+        </g>
+      `).join("");
+
+      return `
+        <svg class="bouquet-svg" viewBox="0 0 440 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="باقة ورد حمراء مكتوب على كل وردة بحبك">
+          <defs>
+            <radialGradient id="roseRed" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#ff758f"/>
+              <stop offset="55%" stop-color="#d90429"/>
+              <stop offset="100%" stop-color="#800f2f"/>
+            </radialGradient>
+            <linearGradient id="wrapGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f8edeb"/>
+              <stop offset="100%" stop-color="#e8d5d9"/>
+            </linearGradient>
+          </defs>
+          <g>${stems}</g>
+          <g>${heads}</g>
+          <polygon points="122,205 318,205 268,368 172,368" fill="url(#wrapGrad)" stroke="#ffccd5" stroke-width="2"/>
+          <path d="M178 242 Q220 264 262 242" fill="none" stroke="#c9184a" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="220" cy="252" r="10" fill="#ff4d6d"/>
+        </svg>
+      `;
+    }
+
+    function renderBouquet(){
+      rosesOpened = 0;
+      app.innerHTML = `
+        <div class="badge">🌹 باقة ورد 2027</div>
+        <h2>رسالة باقة الورد يا جَنان</h2>
+        <div class="bouquet-letter">
+          لو كان بإيدي أقطف كل وردة حلوة في هالدنيا وأجمعها في باقة وحدة، رح أكتب على كل وردة «بحبك» وأبعثها إلك قبل ما تبدأ السنة الجديدة. اكبسي الزر تحت لتتحول الرسالة لباقة ورد تتحرك قدامك.
+        </div>
+        <button id="transformBtn" onclick="transformToBouquet()">حوّلي الرسالة إلى باقة ورد 🌹</button>
+
+        <div class="bouquet-stage" id="bouquetStage">
+          ${buildRoseBouquetSvg()}
+          <p style="margin:0 0 10px;color:#ffe4ec;font-weight:700">باقة 2027 لكِ — افتحي وردات الأشهر:</p>
+          <button class="sec" id="openMonthBtn" onclick="openMonthRose()">افتحي الوردة التالية (${rosesOpened}/12)</button>
+          <div class="roses-months" id="monthsGrid"></div>
+        </div>
+
+        <div class="row">
+          <button class="sec" onclick="renderAsk1()">كملي للسؤال الأخير</button>
+        </div>
+      `;
+      renderMonthsGrid();
+    }
+
+    window.transformToBouquet = () => {
+      document.getElementById("bouquetStage").classList.add("active");
+      const btn = document.getElementById("transformBtn");
+      btn.textContent = "تحولت إلى باقة ورد ✅";
+      btn.disabled = true;
+    };
+
+    function renderMonthsGrid(){
+      const grid = document.getElementById("monthsGrid");
+      if(!grid) return;
+      grid.innerHTML = MONTH_ROSES.map((txt, idx) => {
+        const isOpen = idx < rosesOpened;
+        return `<div class="m-card ${isOpen ? "open" : ""}">${isOpen ? "🌹 " + txt : "🔒 وردة " + (idx + 1)}</div>`;
+      }).join("");
+      const btn = document.getElementById("openMonthBtn");
+      if(btn){
+        btn.textContent = rosesOpened >= 12 ? "اكتملت الباقة (12/12) 🌹" : `افتحي الوردة التالية (${rosesOpened}/12)`;
+        btn.disabled = rosesOpened >= 12;
+      }
+    }
+
+    window.openMonthRose = () => {
+      if(rosesOpened < 12){
+        rosesOpened++;
+        renderMonthsGrid();
+      }
+    };
+
+    function renderAsk1(){
+      app.innerHTML = `
+        <div class="badge">♥ سؤال أخير قبل الكشف</div>
+        <h2>حابة تعرفي مين هي أجمل أنثى في العالم؟</h2>
+        <p>جاوبي بصراحة ولا تترددي…</p>
+        <button onclick="renderAsk2()">آه</button>
+      `;
+    }
+
+    function renderAsk2(){
+      app.innerHTML = `
+        <div class="badge">😏 تأكيد</div>
+        <h2>متأكدة؟</h2>
+        <p>ترى ما في رجعة بعد هالكبسة، رح تشوفي شي بياخد العقل.</p>
+        <button onclick="renderReveal()">آه</button>
+      `;
+    }
+
+    function renderReveal(){
+      fbIdx = 0;
+      const src = customPhoto || PHOTO_URL;
+      app.innerHTML = `
+        <h2>أجمل أنثى في العالم ♥</h2>
+        <img id="img" class="photo" src="${src}" alt="جَنان" onerror="tryFallback(this)" />
+        <p id="photoMsg" style="text-align:center;font-weight:bold;color:#ff4d6d;margin-top:8px">هي جَنان وبدون أي نقاش! 😍</p>
+        <div class="hint" id="photoDiag" style="display:none">الصورة مش متاحة حالياً من الرابط.</div>
+        <div class="ghazal">
+          آه كذا… شوفوا هالعيون اللي بتسحب الروح من مكانها، وهالضحكة اللي لو مرت على الدنيا كلها بتصير ربيع.
+          فيها رقة ما بتنشاف مرتين، ونظرة بتخلي أي قلب ينسى تعبه بثانية. كل تفصيل فيها معمول بعناية كأنها قصيدة انكتبت على مهل.<br><br>
+          وحتى بملامحها الطبيعية من غير أي تكلّف، فيها حضور يوقف الزمن ويجبر الواحد يصفن فيها مرة ومرتين وعشر، كأنها أجمل شي خلقه ربنا في هذي الدنيا.
+          صوتها لحاله يهدّي عاصفة، وحضورها يخلي المكان كله أدفأ وأحلى، كأنها نجمة نزلت لتنور أيامي وتعلّمني معنى إنك تلاقي بيتك في إنسان.
+        </div>
+        <button onclick="renderHeart()">شوفي القلب الأحمر النابض</button>
+      `;
+    }
+
+    window.tryFallback = (imgEl) => {
+      if(customPhoto) return;
+      if(fbIdx < FALLBACK_PHOTOS.length){
+        imgEl.src = FALLBACK_PHOTOS[fbIdx++];
+      }else{
+        imgEl.style.display = "none";
+        document.getElementById("photoMsg").textContent = "اختفت الصورة أو انتهت صلاحيتها";
+        document.getElementById("photoDiag").style.display = "block";
+      }
+    };
+
+    function buildHeartWordsSvg(){
+      const coords = [
+        [155,105,-14,15],[240,118,0,20],[325,105,14,15],
+        [112,155,-10,14],[182,158,-4,16],[240,164,0,18],[298,158,4,16],[368,155,10,14],
+        [120,205,-6,15],[185,208,3,16],[240,212,0,19],[295,208,-3,16],[360,205,6,15],
+        [148,255,-4,15],[206,258,2,16],[274,258,-2,16],[332,255,4,15],
+        [182,302,-3,15],[240,306,0,17],[298,302,3,15],
+        [214,348,-2,14],[266,348,2,14],[240,386,0,14]
+      ];
+      return coords.map(([x,y,rot,sz], idx) => {
+        const word = HEART_WORDS[idx % HEART_WORDS.length];
+        const delay = (idx * 0.14).toFixed(2);
+        return `<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" class="love-word" style="animation-delay:${delay}s" transform="rotate(${rot} ${x} ${y})">${word}</text>`;
+      }).join("");
+    }
+
+    function renderHeart(){
+      app.innerHTML = `
+        <h2>♥ قلبي ينبض لكِ باللون الأحمر ♥</h2>
+        <div class="heart-stage">
+          <div class="heart-glow"></div>
+          <div class="heart-beat">
+            <svg class="heart-svg" viewBox="0 0 480 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="قلب أحمر كبير ينبض ومليان كلمات حب">
+              <defs>
+                <radialGradient id="redHeart" cx="45%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#ff758f"/>
+                  <stop offset="50%" stop-color="#d90429"/>
+                  <stop offset="100%" stop-color="#800f2f"/>
+                </radialGradient>
+                <clipPath id="redClip">
+                  <path d="M240 412 C240 412 30 276 30 132 C30 62 86 18 148 18 C192 18 224 42 240 74 C256 42 288 18 332 18 C394 18 450 62 450 132 C450 276 240 412 240 412 Z"/>
+                </clipPath>
+              </defs>
+              <path d="M240 412 C240 412 30 276 30 132 C30 62 86 18 148 18 C192 18 224 42 240 74 C256 42 288 18 332 18 C394 18 450 62 450 132 C450 276 240 412 240 412 Z" fill="url(#redHeart)" stroke="#ffe5ec" stroke-width="6"/>
+              <g clip-path="url(#redClip)">
+                ${buildHeartWordsSvg()}
+              </g>
+            </svg>
+          </div>
+        </div>
+        <button onclick="renderFinal()">اقرأي رسالة رأس السنة الطويلة</button>
+      `;
+    }
+
+    function renderFinal(){
+      const msg = `جبتي ${score} من ${Q.length} في اختبار 2027 يا جَنان! كل عام وأنتِ بخير يا روحي — من ليث ♥`;
+      app.innerHTML = `
+        <div class="badge">🎆 2027</div>
+        <h2>كل عام وأنتِ بخير يا جَنان</h2>
+        <div class="letter">
+          جبتي <strong>${score} من ${Q.length}</strong> في الاختبار يا جَنان، وبكل الحالات إنتِ الفايزة بقلبي من أول يوم.<br><br>
+          يا جَنان، وأنا بكتب لك هالسطور على أعتاب سنة جديدة، بحس إن الكلام صغير قدام اللي بقلبي إلك.<br>
+          إنتِ مش مجرد شخص مرّ بحياتي أو تاريخ انكتب على الورق؛ إنتِ الطمأنينة اللي برجع لها لما الدنيا بتتعبني.<br>
+          في كل مرة بسمع فيها صوتك أو بتذكر ضحكتك، بحس إن في شي جواي بيترتب وبيرتاح.<br>
+          سنة 2026 خلصت بكل تفاصيلها، حلوها ومرّها، وأجمل شي فيها إني عرفتك وحبيتك، وتعلّمت منك إن الحب الحقيقي مش كلام عابر بل مواقف واهتمام وثبات.<br>
+          واليوم ونحنا داخلين على 2027، أمنيتي الأولى والأخيرة إنو ربنا يحفظك ويخليكي ويجمعنا سوا على خير.<br>
+          بدي سنة جديدة مليانة أخبار حلوة، وضحكات ما بتوقف، وأيام تشبه قلبك الطيب، وتكون فيها كل خطوة أسهل وأجمل من اللي قبلها.<br>
+          بدي نكبر سوا، ونحلم سوا، ونحقق كل اللي رسمناه خطوة ورا خطوة بدون ما نمل، سواء في رحلة دراستك أو في خطواتنا للزواج وبناء بيتنا.<br>
+          بدي نلف العالم ونعيش لحظات تضل محفورة بذاكرتنا طول العمر، ونشوف أولادنا آدم وجِنان يكبروا حوالينا بالخير والبركة.<br>
+          وبدي إياكي تعرفي دايماً إنو مهما كبرت المسؤوليات أو تغيرت الظروف، مكانتك بقلبي ثابتة وما بتتزحزح، ومهما اختلفنا أو تعبنا بنرجع لبعض لأننا لبعض.<br>
+          لو الدنيا وقفت بوجهي، وجودك لحاله كافي يعطيني سبب أكمل وأضحك وأحارب، وأرجع آخر اليوم وأنا مطمئن إنك موجودة.<br>
+          شكراً على صبرك، وعلى حنيتك، وعلى كل لحظة كنتِ فيها سند وفرحة، وعلى كل مرة استحملتيني فيها.<br>
+          سنة سعيدة عليكي يا روحي، ويا رب تكون 2027 بداية كل خير إلك ولنا سوا، وسنة نكتب فيها أجمل فصول حياتنا.<br><br>
+          من ليث بكل الحب ♥
+        </div>
+        <div class="row">
+          <button onclick="copyResult('${msg.replace(/'/g,"\\'")}')">انسخي النتيجة</button>
+          <button class="sec" onclick="renderIntro()">إعادة من البداية</button>
+        </div>
+        <div class="toast" id="toast"></div>
+      `;
+    }
+
+    window.copyResult = (text) => {
+      navigator.clipboard?.writeText(text).then(()=>{
+        document.getElementById("toast").textContent = "تم نسخ النتيجة ✅";
+      }).catch(()=>{
+        document.getElementById("toast").textContent = "ما قدر ينسخ تلقائياً، انسخيها يدوي";
+      });
+    };
+
+    renderIntro();
+  </script>
+</body>
+</html>
